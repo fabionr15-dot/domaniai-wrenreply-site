@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WrenReply · the front desk that never sleeps</title>
+<meta name="description" content="An assistant on your website that answers customers at 11pm and takes their details, built from your own site. 199 dollars a month, two weeks free.">
+<link rel="canonical" href="https://wrenreply.com/">
+<meta property="og:title" content="WrenReply · the front desk that never sleeps">
+<meta property="og:description" content="Your website answers customers while you sleep, and hands you their name and number in the morning.">
+<meta property="og:url" content="https://wrenreply.com/">
+<meta property="og:type" content="website">
+<style>
+  :root {
+    --ink: #1f1d1a;
+    --muted: #6b665e;
+    --line: #e0dcd3;
+    --paper: #fbf9f4;
+    --card: #ffffff;
+    --accent: #2f6b4f;
+    --accent-soft: #eef3ef;
+    /* Text that sits ON the accent colour. Must flip with the theme: the dark-mode
+       accent is a light green, so white text on it is close to unreadable. */
+    --on-accent: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink: #ece9e2; --muted: #9c968c; --line: #34322d;
+      --paper: #171613; --card: #1f1e1a; --accent: #85bb9c; --accent-soft: #1d2a23;
+      --on-accent: #14231b;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font: 17px/1.62 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 22px; }
+  a { color: var(--accent); }
+
+  header { padding: 26px 0; }
+  .logo { font-weight: 700; font-size: 17px; letter-spacing: -.01em; text-decoration: none; color: var(--ink); }
+  .logo span { color: var(--accent); }
+
+  .hero { padding: 40px 0 8px; }
+  h1 {
+    font-size: clamp(30px, 6vw, 43px); line-height: 1.14; margin: 0 0 20px;
+    font-weight: 600; letter-spacing: -.022em;
+  }
+  .lede { font-size: 19.5px; color: var(--muted); margin: 0 0 28px; }
+  .cta {
+    display: inline-block; background: var(--accent); color: var(--on-accent); text-decoration: none;
+    padding: 13px 24px; border-radius: 10px; font-weight: 600; font-size: 16.5px;
+  }
+  .cta:hover { opacity: .92; }
+  .cta-note { font-size: 14px; color: var(--muted); margin-top: 12px; }
+
+  section { padding: 44px 0; border-top: 1px solid var(--line); margin-top: 44px; }
+  h2 { font-size: 23px; margin: 0 0 18px; font-weight: 600; letter-spacing: -.012em; }
+  p { margin: 0 0 17px; }
+  .muted { color: var(--muted); }
+
+  .steps { counter-reset: s; margin: 0; padding: 0; list-style: none; }
+  .steps li { counter-increment: s; position: relative; padding-left: 44px; margin-bottom: 22px; }
+  .steps li::before {
+    content: counter(s); position: absolute; left: 0; top: 1px;
+    width: 28px; height: 28px; border-radius: 50%; background: var(--accent-soft);
+    color: var(--accent); font-weight: 700; font-size: 14px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .steps b { display: block; margin-bottom: 3px; }
+
+  .price {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 28px; text-align: center;
+  }
+  .price .amount { font-size: 40px; font-weight: 600; letter-spacing: -.02em; }
+  .price .per { color: var(--muted); font-size: 16px; }
+  .price ul { list-style: none; padding: 0; margin: 20px 0 24px; text-align: left; }
+  .price li { padding: 7px 0 7px 26px; position: relative; }
+  .price li::before {
+    content: ""; position: absolute; left: 4px; top: 15px; width: 9px; height: 5px;
+    border-left: 2px solid var(--accent); border-bottom: 2px solid var(--accent);
+    transform: rotate(-45deg);
+  }
+
+  .qa { margin-bottom: 22px; }
+  .qa b { display: block; margin-bottom: 4px; }
+
+  footer {
+    border-top: 1px solid var(--line); margin-top: 56px; padding: 30px 0 46px;
+    font-size: 14px; color: var(--muted);
+  }
+  footer a { color: var(--muted); }
+  footer .by { margin-top: 10px; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+<header><a class="logo" href="/">Wren<span>Reply</span></a></header>
+
+<div class="hero">
+  <h1>Somebody needed you at 11pm on Sunday. They called the next shop.</h1>
+  <p class="lede">WrenReply puts an assistant on your website that answers real questions
+  about your business at any hour, then takes the person's name and number and holds it
+  until you are back.</p>
+  <a class="cta" href="#how">See how it works</a>
+  <p class="cta-note">Two weeks free. One line of code. Cancel any time.</p>
+</div>
+
+<section id="how">
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><b>We read your website</b>
+      Every page of it. Your services, your area, your prices if they are published,
+      the questions your customers already ask.</li>
+    <li><b>You get an assistant that already knows your business</b>
+      Not a script you have to write, and not a form. It answers in your customer's own
+      words, and it says it will check with you rather than inventing an answer.</li>
+    <li><b>The enquiries wait for you</b>
+      When somebody says what they need and leaves a number, that lands in your inbox
+      with a one-line summary. You call back in the morning and the job is still yours.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>What it will not do</h2>
+  <p>It will not quote a price you have not published, promise a date, or take a payment.
+  A receptionist who makes commitments on your behalf costs you more than the missed call
+  did. When it does not know something, it says so and gets you the contact instead.</p>
+  <p class="muted">It also will not pretend to be a person. If a visitor asks, it tells
+  them it is an assistant.</p>
+</section>
+
+<section>
+  <h2>Price</h2>
+  <div class="price">
+    <div><span class="amount">$199</span> <span class="per">per month</span></div>
+    <ul>
+      <li>Unlimited conversations on your website</li>
+      <li>Every enquiry captured, with contact details and context</li>
+      <li>We install it for you and keep it current when your site changes</li>
+      <li>Two weeks free, then monthly. Cancel whenever you like.</li>
+    </ul>
+    <p class="muted" style="margin:0;font-size:15px">One job you would have lost pays for
+    several months of this.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Questions people actually ask</h2>
+
+  <div class="qa"><b>Do I have to build anything?</b>
+  No. It is made from your existing site before you ever speak to us, and switching it on
+  is one line of code that we add for you.</div>
+
+  <div class="qa"><b>What if it says something wrong about my business?</b>
+  Tell us and we correct it the same day. It only knows what your website says, so most
+  corrections are really corrections to your site, and we will point those out too.</div>
+
+  <div class="qa"><b>Will it annoy my customers?</b>
+  It waits in the corner until somebody opens it. It does not pop up, chase people around
+  the page, or ask for an email before answering a question.</div>
+
+  <div class="qa"><b>What happens to the data?</b>
+  We keep the conversation and the contact details so you can act on them, and nothing
+  else. No advertising, no selling data, no tracking people across other websites.
+  See the <a href="/privacy/">privacy notice</a>.</div>
+
+  <div class="qa"><b>Who is behind this?</b>
+  Domaniai LLC. A real company with a real address, and a person who answers when you
+  reply to an email.</div>
+</section>
+
+<footer>
+  <div>&copy; 2026 WrenReply, a product of Domaniai LLC ·
+    <a href="/privacy/">Privacy</a> ·
+    <a href="/terms/">Terms</a></div>
+  <div class="by">Website by
+    <a href="https://domaniai.com" target="_blank" rel="noopener noreferrer">Domaniai</a></div>
+</footer>
+
+</div>
+</body>
+</html>
