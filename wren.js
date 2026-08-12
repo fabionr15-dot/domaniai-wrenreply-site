@@ -163,6 +163,21 @@
     if (event.key === "Escape" && panel.classList.contains("open")) close();
   });
 
+  // Any element on the host page marked data-wren-open becomes a chat opener,
+  // so a "Chat with us" button anywhere on the site can launch the widget
+  // without the site owner writing a line of JavaScript.
+  document.addEventListener("click", function (event) {
+    var target = event.target;
+    while (target && target !== document) {
+      if (target.hasAttribute && target.hasAttribute("data-wren-open")) {
+        event.preventDefault();
+        open();
+        return;
+      }
+      target = target.parentNode;
+    }
+  });
+
   form.addEventListener("submit", function (event) {
     event.preventDefault();
     var text = input.value.trim();

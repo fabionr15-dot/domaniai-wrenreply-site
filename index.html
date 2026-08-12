@@ -53,9 +53,12 @@
   .cta {
     display: inline-block; background: var(--accent); color: var(--on-accent); text-decoration: none;
     padding: 13px 24px; border-radius: 10px; font-weight: 600; font-size: 16.5px;
+    border: 0; cursor: pointer; font-family: inherit;
   }
   .cta:hover { opacity: .92; }
   .cta-note { font-size: 14px; color: var(--muted); margin-top: 12px; }
+  .cta-row { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .cta-quiet { font-size: 16px; }
 
   section { padding: 44px 0; border-top: 1px solid var(--line); margin-top: 44px; }
   h2 { font-size: 23px; margin: 0 0 18px; font-weight: 600; letter-spacing: -.012em; }
@@ -108,8 +111,12 @@
   <p class="lede">WrenReply puts an assistant on your website that answers real questions
   about your business at any hour, then takes the person's name and number and holds it
   until you are back.</p>
-  <a class="cta" href="#how">See how it works</a>
-  <p class="cta-note">Two weeks free. One line of code. Cancel any time.</p>
+  <div class="cta-row">
+    <button class="cta" type="button" data-wren-open>Try it right now</button>
+    <a class="cta-quiet" href="#how">See how it works</a>
+  </div>
+  <p class="cta-note">The chat in the corner of this page <em>is</em> the product — ask it
+  anything about WrenReply. Two weeks free. One line of code. Cancel any time.</p>
 </div>
 
 <section id="how">
@@ -146,7 +153,8 @@
       <li>We install it for you and keep it current when your site changes</li>
       <li>Two weeks free, then monthly. Cancel whenever you like.</li>
     </ul>
-    <p class="muted" style="margin:0;font-size:15px">One job you would have lost pays for
+    <a class="cta" href="https://buy.stripe.com/test_5kQeVd5DKesueKX3wMbII00">Start your free trial</a>
+    <p class="muted" style="margin:14px 0 0;font-size:15px">One job you would have lost pays for
     several months of this.</p>
   </div>
 </section>
@@ -185,5 +193,14 @@
 </footer>
 
 </div>
+
+<!-- Our own product, on our own site. The assistant is built from this very
+     website, so what a visitor tries here is exactly what their customers get. -->
+<script src="/wren.js"
+  data-key="8517282f345309e5f504af5c50ced49d"
+  data-api="https://unprivjydfuxnjqazkco.supabase.co/functions/v1/chat"
+  data-name="Wren"
+  data-greeting="Hi — I'm the product. This assistant was built from wrenreply.com itself. Ask me what it costs, how it works, or whether it fits your business."
+  defer></script>
 </body>
 </html>
