@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start free · WrenReply</title>
+<meta name="description" content="Give us your website address and get a working assistant in about a minute. Fourteen days free, no card.">
+<style>
+  :root {
+    --ink:#1f1d1a; --muted:#6b665e; --line:#e0dcd3; --paper:#fbf9f4; --card:#fff;
+    --accent:#2f6b4f; --accent-soft:#eef3ef; --on-accent:#fff; --bad:#a8442a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink:#ece9e2; --muted:#9c968c; --line:#34322d; --paper:#171613; --card:#1f1e1a;
+      --accent:#85bb9c; --accent-soft:#1d2a23; --on-accent:#14231b; --bad:#e08a6c;
+    }
+  }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; background:var(--paper); color:var(--ink);
+    font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap { max-width:520px; margin:0 auto; padding:28px 22px 80px; }
+  a { color:var(--accent); }
+  .logo { font-weight:700; font-size:17px; text-decoration:none; color:var(--ink); }
+  .logo span { color:var(--accent); }
+  h1 { font-size:29px; line-height:1.16; margin:34px 0 12px; font-weight:600; letter-spacing:-.02em; }
+  .lede { color:var(--muted); margin:0 0 28px; }
+  label { display:block; font-weight:600; font-size:15px; margin:0 0 6px; }
+  .hint { font-weight:400; color:var(--muted); font-size:14px; }
+  input {
+    width:100%; padding:12px 14px; font-size:16.5px; font-family:inherit;
+    border:1px solid var(--line); border-radius:10px; background:var(--card);
+    color:var(--ink); outline:none; margin:0 0 18px;
+  }
+  input:focus { border-color:var(--accent); }
+  button {
+    width:100%; padding:14px 24px; font-size:16.5px; font-weight:600; font-family:inherit;
+    background:var(--accent); color:var(--on-accent); border:0; border-radius:10px; cursor:pointer;
+  }
+  button:disabled { opacity:.6; cursor:default; }
+  .note { font-size:14px; color:var(--muted); margin-top:14px; text-align:center; }
+  .error {
+    background:var(--card); border:1px solid var(--bad); border-left-width:3px;
+    border-radius:10px; padding:14px 16px; margin:0 0 20px; font-size:15px;
+  }
+  .working { text-align:center; padding:40px 0; }
+  .working h2 { font-size:20px; margin:0 0 10px; font-weight:600; }
+  .working p { color:var(--muted); margin:0; }
+  .bar { height:4px; background:var(--accent-soft); border-radius:2px; overflow:hidden; margin:26px 0 0; }
+  .bar i { display:block; height:100%; width:30%; background:var(--accent); border-radius:2px;
+    animation:slide 1.4s ease-in-out infinite; }
+  @keyframes slide { 0%{margin-left:-30%} 100%{margin-left:100%} }
+  .hidden { display:none; }
+  footer { margin-top:44px; text-align:center; font-size:14px; color:var(--muted); }
+  footer a { color:var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<a class="logo" href="/">Wren<span>Reply</span></a>
+
+<div id="form-view">
+  <h1>Your assistant, in about a minute.</h1>
+  <p class="lede">We read your website and build it while you wait. Fourteen days free.
+  We do not ask for a card, and it stops on its own if you do nothing.</p>
+
+  <div id="error" class="error hidden"></div>
+
+  <form id="signup">
+    <label for="website">Your website
+      <span class="hint">— the address customers visit</span></label>
+    <input id="website" name="website" type="text" placeholder="yourbusiness.com"
+      autocomplete="url" required>
+
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" placeholder="you@yourbusiness.com"
+      autocomplete="email" required>
+
+    <label for="password">Password
+      <span class="hint">— at least 8 characters</span></label>
+    <input id="password" name="password" type="password" autocomplete="new-password"
+      minlength="8" required>
+
+    <button type="submit" id="submit">Build my assistant</button>
+    <p class="note">Already started? <a href="/app/">Sign in</a></p>
+  </form>
+</div>
+
+<div id="working-view" class="working hidden">
+  <h2 id="working-title">Reading your website</h2>
+  <p id="working-note">This usually takes half a minute. Please keep this page open.</p>
+  <div class="bar"><i></i></div>
+</div>
+
+<footer>
+  <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a>
+</footer>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var API = "https://unprivjydfuxnjqazkco.supabase.co";
+  var ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVucHJpdmp5ZGZ1eG5qcWF6a2NvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODY0NDcwMTQsImV4cCI6MjEwMjAyMzAxNH0.QT5MAQ1e5C6OgJWg1wdhLBd5hjrPyGX-GH6f6gxYIFw";
+
+  var form = document.getElementById("signup");
+  var submit = document.getElementById("submit");
+  var errorBox = document.getElementById("error");
+  var formView = document.getElementById("form-view");
+  var workingView = document.getElementById("working-view");
+  var workingTitle = document.getElementById("working-title");
+  var workingNote = document.getElementById("working-note");
+
+  function showError(message) {
+    errorBox.textContent = message;
+    errorBox.classList.remove("hidden");
+    formView.classList.remove("hidden");
+    workingView.classList.add("hidden");
+    submit.disabled = false;
+    submit.textContent = "Build my assistant";
+  }
+
+  // Honest reassurance while the crawl runs: the wait is real, so say what is
+  // happening rather than showing a spinner that implies it is nearly done.
+  var stages = [
+    ["Reading your website", "This usually takes half a minute. Please keep this page open."],
+    ["Working through your pages", "Services, areas covered, the questions you already answer."],
+    ["Teaching your assistant", "Almost there — setting up your account."],
+  ];
+  var stageTimer = null;
+  function runStages() {
+    var i = 0;
+    stageTimer = setInterval(function () {
+      i = Math.min(i + 1, stages.length - 1);
+      workingTitle.textContent = stages[i][0];
+      workingNote.textContent = stages[i][1];
+    }, 9000);
+  }
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    errorBox.classList.add("hidden");
+    submit.disabled = true;
+
+    var email = document.getElementById("email").value.trim();
+    var password = document.getElementById("password").value;
+    var website = document.getElementById("website").value.trim();
+
+    formView.classList.add("hidden");
+    workingView.classList.remove("hidden");
+    runStages();
+
+    fetch(API + "/functions/v1/signup", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ website_url: website, email: email, password: password }),
+    })
+      .then(function (response) {
+        return response.json().then(function (data) {
+          return { ok: response.ok, data: data };
+        });
+      })
+      .then(function (result) {
+        if (!result.ok) throw new Error(result.data.error || "Something went wrong.");
+        // Signed up: exchange the same credentials for a session so they land
+        // inside their dashboard rather than on a login screen.
+        return fetch(API + "/auth/v1/token?grant_type=password", {
+          method: "POST",
+          headers: { "content-type": "application/json", apikey: ANON },
+          body: JSON.stringify({ email: email, password: password }),
+        }).then(function (response) { return response.json(); });
+      })
+      .then(function (session) {
+        clearInterval(stageTimer);
+        if (session && session.access_token) {
+          localStorage.setItem("wren_token", session.access_token);
+          localStorage.setItem("wren_refresh", session.refresh_token || "");
+        }
+        location.href = "/app/";
+      })
+      .catch(function (error) {
+        clearInterval(stageTimer);
+        showError(error.message || "Something went wrong. Please try again.");
+      });
+  });
+})();
+</script>
+</body>
+</html>

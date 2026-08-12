@@ -40,9 +40,11 @@
   .wrap { max-width: 720px; margin: 0 auto; padding: 0 22px; }
   a { color: var(--accent); }
 
-  header { padding: 26px 0; }
+  header { padding: 26px 0; display: flex; justify-content: space-between; align-items: center; }
   .logo { font-weight: 700; font-size: 17px; letter-spacing: -.01em; text-decoration: none; color: var(--ink); }
   .logo span { color: var(--accent); }
+  .signin { font-size: 15px; color: var(--muted); text-decoration: none; }
+  .signin:hover { color: var(--ink); }
 
   .hero { padding: 40px 0 8px; }
   h1 {
@@ -59,6 +61,8 @@
   .cta-note { font-size: 14px; color: var(--muted); margin-top: 12px; }
   .cta-row { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
   .cta-quiet { font-size: 16px; }
+  .linkish { background: none; border: 0; color: var(--accent); font-family: inherit;
+    cursor: pointer; padding: 0; text-decoration: underline; }
 
   section { padding: 44px 0; border-top: 1px solid var(--line); margin-top: 44px; }
   h2 { font-size: 23px; margin: 0 0 18px; font-weight: 600; letter-spacing: -.012em; }
@@ -104,7 +108,10 @@
 
 <div class="wrap">
 
-<header><a class="logo" href="/">Wren<span>Reply</span></a></header>
+<header>
+  <a class="logo" href="/">Wren<span>Reply</span></a>
+  <a class="signin" href="/app/">Sign in</a>
+</header>
 
 <div class="hero">
   <h1>Somebody needed you at 11pm on Sunday. They called the next shop.</h1>
@@ -112,11 +119,11 @@
   about your business at any hour, then takes the person's name and number and holds it
   until you are back.</p>
   <div class="cta-row">
-    <button class="cta" type="button" data-wren-open>Try it right now</button>
-    <a class="cta-quiet" href="#how">See how it works</a>
+    <a class="cta" href="/start/">Build mine free</a>
+    <button class="cta-quiet linkish" type="button" data-wren-open>Or ask the assistant first</button>
   </div>
-  <p class="cta-note">The chat in the corner of this page <em>is</em> the product — ask it
-  anything about WrenReply. Two weeks free. One line of code. Cancel any time.</p>
+  <p class="cta-note">Fourteen days free, no card. Give us your website address and yours is
+  working in about a minute. The chat in the corner of this page is the product itself.</p>
 </div>
 
 <section id="how">
@@ -151,9 +158,9 @@
       <li>Unlimited conversations on your website</li>
       <li>Every enquiry captured, with contact details and context</li>
       <li>We install it for you and keep it current when your site changes</li>
-      <li>Two weeks free, then monthly. Cancel whenever you like.</li>
+      <li>Two weeks free with no card. Cancel whenever you like.</li>
     </ul>
-    <a class="cta" href="https://buy.stripe.com/test_5kQeVd5DKesueKX3wMbII00">Start your free trial</a>
+    <a class="cta" href="/start/">Build mine free</a>
     <p class="muted" style="margin:14px 0 0;font-size:15px">One job you would have lost pays for
     several months of this.</p>
   </div>
@@ -163,8 +170,14 @@
   <h2>Questions people actually ask</h2>
 
   <div class="qa"><b>Do I have to build anything?</b>
-  No. It is made from your existing site before you ever speak to us, and switching it on
-  is one line of code that we add for you.</div>
+  No. Give us your website address and we read it and build the assistant while you wait.
+  Switching it on is pasting one line into your site — and if you would rather not, send
+  us your site's login and we do it for you.</div>
+
+  <div class="qa"><b>What happens after the fourteen days?</b>
+  The assistant stops answering on your website, and that is all that happens. There is no
+  card on file, so nothing is charged and there is nothing to cancel. Your enquiries and
+  settings stay in your account, and adding a card starts it again.</div>
 
   <div class="qa"><b>What if it says something wrong about my business?</b>
   Tell us and we correct it the same day. It only knows what your website says, so most

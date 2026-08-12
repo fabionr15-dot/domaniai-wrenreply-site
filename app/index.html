@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Your assistant · WrenReply</title>
+<style>
+  :root {
+    --ink:#1f1d1a; --muted:#6b665e; --line:#e0dcd3; --paper:#fbf9f4; --card:#fff;
+    --accent:#2f6b4f; --accent-soft:#eef3ef; --on-accent:#fff; --bad:#a8442a;
+    --warn-bg:#fdf4e7; --warn-line:#e0b877;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink:#ece9e2; --muted:#9c968c; --line:#34322d; --paper:#171613; --card:#1f1e1a;
+      --accent:#85bb9c; --accent-soft:#1d2a23; --on-accent:#14231b; --bad:#e08a6c;
+      --warn-bg:#2a2116; --warn-line:#7a5f30;
+    }
+  }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; background:var(--paper); color:var(--ink);
+    font:16.5px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap { max-width:760px; margin:0 auto; padding:26px 22px 80px; }
+  a { color:var(--accent); }
+  .top { display:flex; justify-content:space-between; align-items:center; gap:16px; }
+  .logo { font-weight:700; font-size:17px; text-decoration:none; color:var(--ink); }
+  .logo span { color:var(--accent); }
+  .linkbtn { background:none; border:0; color:var(--muted); font:inherit; font-size:14.5px;
+    cursor:pointer; padding:0; text-decoration:underline; }
+
+  h1 { font-size:26px; margin:26px 0 4px; font-weight:600; letter-spacing:-.018em; }
+  .sub { color:var(--muted); margin:0 0 8px; font-size:15px; }
+  h2 { font-size:18px; margin:0 0 12px; font-weight:600; }
+  section { background:var(--card); border:1px solid var(--line); border-radius:13px;
+    padding:22px; margin-top:18px; }
+
+  .banner { border-radius:13px; padding:18px 20px; margin-top:20px;
+    background:var(--warn-bg); border:1px solid var(--warn-line); }
+  .banner.good { background:var(--accent-soft); border-color:var(--accent); }
+  .banner.stopped { background:var(--card); border-color:var(--bad); border-left-width:3px; }
+  .banner b { display:block; margin-bottom:4px; font-size:16.5px; }
+  .banner p { margin:0; color:var(--muted); font-size:15px; }
+
+  .cta { display:inline-block; background:var(--accent); color:var(--on-accent);
+    text-decoration:none; padding:11px 20px; border-radius:9px; font-weight:600;
+    font-size:15.5px; border:0; cursor:pointer; font-family:inherit; margin-top:14px; }
+  .cta:hover { opacity:.92; }
+
+  code, .snippet { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+  .snippet { display:block; background:var(--paper); border:1px solid var(--line);
+    border-radius:9px; padding:14px; font-size:13px; word-break:break-all;
+    white-space:pre-wrap; margin:0 0 12px; }
+
+  .stats { display:flex; gap:30px; flex-wrap:wrap; margin:0; }
+  .stat b { display:block; font-size:25px; font-weight:600; line-height:1.25; }
+  .stat span { color:var(--muted); font-size:13px; }
+
+  .lead { border-top:1px solid var(--line); padding:15px 0 4px; }
+  .lead:first-of-type { border-top:0; padding-top:0; }
+  .lead .when { color:var(--muted); font-size:12.5px; }
+  .lead .intent { font-weight:600; margin:5px 0 6px; }
+  .lead .summary { color:var(--muted); font-size:14.5px; margin:0 0 10px; }
+  .contact { display:flex; gap:16px; flex-wrap:wrap; font-size:14.5px; }
+  .tag { display:inline-block; font-size:11px; text-transform:uppercase; letter-spacing:.04em;
+    color:var(--bad); font-weight:700; margin-left:8px; }
+  .empty { color:var(--muted); font-size:15px; margin:0; }
+
+  label { display:block; font-weight:600; font-size:14.5px; margin:0 0 6px; }
+  input { width:100%; padding:11px 13px; font-size:16px; font-family:inherit;
+    border:1px solid var(--line); border-radius:9px; background:var(--paper);
+    color:var(--ink); outline:none; margin:0 0 16px; }
+  input:focus { border-color:var(--accent); }
+  .error { background:var(--card); border:1px solid var(--bad); border-left-width:3px;
+    border-radius:10px; padding:13px 15px; margin:0 0 18px; font-size:15px; }
+  .ok { color:var(--accent); font-size:14.5px; margin:8px 0 0; }
+  .hidden { display:none; }
+  .center { max-width:400px; margin:0 auto; }
+  footer { margin-top:40px; text-align:center; font-size:13.5px; color:var(--muted); }
+  footer a { color:var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="top">
+  <a class="logo" href="/">Wren<span>Reply</span></a>
+  <button type="button" id="signout" class="linkbtn hidden">Sign out</button>
+</div>
+
+<!-- Signed out -->
+<div id="login-view" class="hidden center">
+  <h1>Sign in</h1>
+  <p class="sub">Your enquiries and your assistant's settings.</p>
+  <div id="login-error" class="error hidden"></div>
+  <form id="login">
+    <label for="email">Email</label>
+    <input id="email" type="email" autocomplete="email" required>
+    <label for="password">Password</label>
+    <input id="password" type="password" autocomplete="current-password" required>
+    <button type="submit" class="cta" style="width:100%;margin-top:0">Sign in</button>
+  </form>
+  <p class="sub" style="margin-top:16px;text-align:center">
+    No account yet? <a href="/start/">Start free</a>
+  </p>
+</div>
+
+<!-- Loading -->
+<div id="loading-view">
+  <p class="sub" style="margin-top:40px">Loading…</p>
+</div>
+
+<!-- Signed in -->
+<div id="dash-view" class="hidden">
+  <h1 id="business">—</h1>
+  <p class="sub" id="website">—</p>
+
+  <div id="banner" class="banner hidden">
+    <b id="banner-title"></b>
+    <p id="banner-text"></p>
+    <a id="banner-cta" class="cta hidden" href="#">Add a payment method</a>
+  </div>
+
+  <section>
+    <h2>Put it on your website</h2>
+    <p class="sub" style="margin-bottom:12px">Paste this one line just before
+      <code>&lt;/body&gt;</code>. That is the whole installation.</p>
+    <code class="snippet" id="snippet">—</code>
+    <button type="button" class="cta" id="copy" style="margin-top:0">Copy the line</button>
+    <p class="ok hidden" id="copied">Copied.</p>
+  </section>
+
+  <section>
+    <h2>This month</h2>
+    <div class="stats">
+      <div class="stat"><b id="stat-leads">0</b><span>enquiries captured</span></div>
+      <div class="stat"><b id="stat-messages">0</b><span>messages answered</span></div>
+      <div class="stat"><b id="stat-knowledge">0</b><span>pages of knowledge</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Enquiries</h2>
+    <div id="leads"></div>
+  </section>
+
+  <section>
+    <h2>Settings</h2>
+    <div id="settings-error" class="error hidden"></div>
+    <form id="settings">
+      <label for="assistant-name">Assistant name</label>
+      <input id="assistant-name" type="text" maxlength="40" required>
+      <label for="greeting">First thing it says</label>
+      <input id="greeting" type="text" maxlength="300" required>
+      <button type="submit" class="cta" style="margin-top:0">Save</button>
+      <p class="ok hidden" id="saved">Saved.</p>
+    </form>
+  </section>
+</div>
+
+<footer>
+  <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> ·
+  <a href="mailto:fabio@getwrenreply.com">Get help</a>
+</footer>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var API = "https://unprivjydfuxnjqazkco.supabase.co";
+  var ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVucHJpdmp5ZGZ1eG5qcWF6a2NvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODY0NDcwMTQsImV4cCI6MjEwMjAyMzAxNH0.QT5MAQ1e5C6OgJWg1wdhLBd5hjrPyGX-GH6f6gxYIFw";
+  var PAYMENT_LINK = "https://buy.stripe.com/test_5kQeVd5DKesueKX3wMbII00";
+
+  var el = function (id) { return document.getElementById(id); };
+  var loginView = el("login-view");
+  var loadingView = el("loading-view");
+  var dashView = el("dash-view");
+
+  function show(view) {
+    loginView.classList.add("hidden");
+    loadingView.classList.add("hidden");
+    dashView.classList.add("hidden");
+    el("signout").classList.toggle("hidden", view !== dashView);
+    view.classList.remove("hidden");
+  }
+
+  function token() { return localStorage.getItem("wren_token") || ""; }
+
+  function signOut() {
+    localStorage.removeItem("wren_token");
+    localStorage.removeItem("wren_refresh");
+    show(loginView);
+  }
+
+  el("signout").addEventListener("click", signOut);
+
+  // ---- sign in -------------------------------------------------------------
+  el("login").addEventListener("submit", function (event) {
+    event.preventDefault();
+    var box = el("login-error");
+    box.classList.add("hidden");
+
+    fetch(API + "/auth/v1/token?grant_type=password", {
+      method: "POST",
+      headers: { "content-type": "application/json", apikey: ANON },
+      body: JSON.stringify({ email: el("email").value.trim(), password: el("password").value }),
+    })
+      .then(function (response) { return response.json(); })
+      .then(function (session) {
+        if (!session.access_token) throw new Error("That email and password do not match.");
+        localStorage.setItem("wren_token", session.access_token);
+        localStorage.setItem("wren_refresh", session.refresh_token || "");
+        load();
+      })
+      .catch(function (error) {
+        box.textContent = error.message || "Could not sign you in.";
+        box.classList.remove("hidden");
+      });
+  });
+
+  // ---- dashboard -----------------------------------------------------------
+  function load() {
+    if (!token()) return show(loginView);
+    show(loadingView);
+
+    fetch(API + "/functions/v1/account", {
+      headers: { Authorization: "Bearer " + token() },
+    })
+      .then(function (response) {
+        if (response.status === 401) { signOut(); return null; }
+        return response.json().then(function (data) {
+          if (!response.ok) throw new Error(data.error || "Could not load your account.");
+          return data;
+        });
+      })
+      .then(function (data) { if (data) render(data); })
+      .catch(function (error) {
+        show(loginView);
+        var box = el("login-error");
+        box.textContent = error.message;
+        box.classList.remove("hidden");
+      });
+  }
+
+  function render(a) {
+    el("business").textContent = a.business_name;
+    el("website").textContent = a.website_url;
+
+    el("snippet").textContent =
+      '<script src="https://wrenreply.com/wren.js" data-key="' + a.widget_key + '" defer><\/script>';
+
+    el("stat-leads").textContent = a.leads.length;
+    el("stat-messages").textContent = a.messages_this_month;
+    el("stat-knowledge").textContent = Math.max(1, Math.round(a.knowledge_chars / 2000));
+
+    el("assistant-name").value = a.assistant_name;
+    el("greeting").value = a.greeting;
+
+    renderBanner(a);
+    renderLeads(a.leads);
+    show(dashView);
+  }
+
+  function renderBanner(a) {
+    var banner = el("banner");
+    var cta = el("banner-cta");
+    banner.classList.remove("hidden", "good", "stopped");
+    cta.classList.add("hidden");
+    cta.href = PAYMENT_LINK + "?client_reference_id=" + encodeURIComponent(a.slug);
+
+    if (a.status === "active") {
+      banner.classList.add("good");
+      el("banner-title").textContent = "Your subscription is active";
+      el("banner-text").textContent = "The assistant is answering on your website.";
+      return;
+    }
+
+    if (a.status === "trial" && a.serving) {
+      var days = a.trial_days_left;
+      el("banner-title").textContent = days === 1
+        ? "One day left of your free trial"
+        : days + " days left of your free trial";
+      el("banner-text").textContent =
+        "Nothing has been charged and no card is on file. Add one whenever you are ready " +
+        "and the assistant keeps running. Do nothing and it simply stops.";
+      cta.classList.remove("hidden");
+      return;
+    }
+
+    // Trial run out, past due, or cancelled: the assistant is off the website.
+    banner.classList.add("stopped");
+    el("banner-title").textContent = "Your assistant has stopped answering";
+    el("banner-text").textContent =
+      "Your enquiries and settings are all still here. Add a payment method and it " +
+      "starts again straight away.";
+    cta.classList.remove("hidden");
+  }
+
+  function renderLeads(leads) {
+    var box = el("leads");
+    box.textContent = "";
+
+    if (!leads.length) {
+      var empty = document.createElement("p");
+      empty.className = "empty";
+      empty.textContent =
+        "Nothing yet. Enquiries land here the moment somebody leaves their details.";
+      box.appendChild(empty);
+      return;
+    }
+
+    leads.forEach(function (lead) {
+      var item = document.createElement("div");
+      item.className = "lead";
+
+      var when = document.createElement("div");
+      when.className = "when";
+      when.textContent = new Date(lead.created_at).toLocaleString();
+      item.appendChild(when);
+
+      var intent = document.createElement("div");
+      intent.className = "intent";
+      intent.textContent = lead.intent || "Enquiry";
+      if (lead.urgency === "high") {
+        var tag = document.createElement("span");
+        tag.className = "tag";
+        tag.textContent = "urgent";
+        intent.appendChild(tag);
+      }
+      item.appendChild(intent);
+
+      if (lead.summary) {
+        var summary = document.createElement("p");
+        summary.className = "summary";
+        summary.textContent = lead.summary;
+        item.appendChild(summary);
+      }
+
+      var contact = document.createElement("div");
+      contact.className = "contact";
+      if (lead.name) contact.appendChild(text(lead.name));
+      if (lead.email) contact.appendChild(link("mailto:" + lead.email, lead.email));
+      if (lead.phone) contact.appendChild(link("tel:" + lead.phone, lead.phone));
+      if (!contact.children.length) contact.appendChild(text("No contact details left"));
+      item.appendChild(contact);
+
+      box.appendChild(item);
+    });
+  }
+
+  function text(value) {
+    var span = document.createElement("span");
+    span.textContent = value;
+    return span;
+  }
+
+  function link(href, value) {
+    var anchor = document.createElement("a");
+    anchor.href = href;
+    anchor.textContent = value;
+    return anchor;
+  }
+
+  // ---- copy + settings -----------------------------------------------------
+  el("copy").addEventListener("click", function () {
+    var line = el("snippet").textContent;
+    var done = function () {
+      el("copied").classList.remove("hidden");
+      setTimeout(function () { el("copied").classList.add("hidden"); }, 2500);
+    };
+    if (navigator.clipboard) navigator.clipboard.writeText(line).then(done, done);
+    else done();
+  });
+
+  el("settings").addEventListener("submit", function (event) {
+    event.preventDefault();
+    var box = el("settings-error");
+    box.classList.add("hidden");
+
+    fetch(API + "/functions/v1/account", {
+      method: "POST",
+      headers: { "content-type": "application/json", Authorization: "Bearer " + token() },
+      body: JSON.stringify({
+        assistant_name: el("assistant-name").value.trim(),
+        greeting: el("greeting").value.trim(),
+      }),
+    })
+      .then(function (response) {
+        return response.json().then(function (data) {
+          if (!response.ok) throw new Error(data.error || "Could not save that.");
+          return data;
+        });
+      })
+      .then(function () {
+        el("saved").classList.remove("hidden");
+        setTimeout(function () { el("saved").classList.add("hidden"); }, 2500);
+      })
+      .catch(function (error) {
+        box.textContent = error.message;
+        box.classList.remove("hidden");
+      });
+  });
+
+  load();
+})();
+</script>
+</body>
+</html>
